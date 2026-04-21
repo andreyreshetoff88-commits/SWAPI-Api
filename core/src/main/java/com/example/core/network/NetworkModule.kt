@@ -15,9 +15,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.io.File
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
-import javax.net.ssl.SSLContext
-import javax.net.ssl.TrustManager
-import javax.net.ssl.X509TrustManager
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -25,10 +22,15 @@ class NetworkModule {
     @Singleton
     @Provides
     fun provideHttpClient(@ApplicationContext context: Context): OkHttpClient {
+        val cacheSize = 50 * 1024 * 1024L
+        val cacheDir = File(context.cacheDir, "http-cache")
+        val cache = Cache(cacheDir, cacheSize)
+
         return OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.SECONDS)
+            .cache(cache)
             .addInterceptor { chain ->
                 var request = chain.request()
                 if (!Components.isNetworkAvailable(context)) {
