@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="box_error_color">#FF3C3C</color>
+    <color name="dark_grey">#787878</color>
+    <color name="gray">#DADADA</color>
+</resources>
